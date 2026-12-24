@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When did I last…?</title>
+<meta name="description" content="Keeps track of when you last did something, such as worm the dog or change a headlamp bulb.">
+<meta name="theme-color" content="#2230a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Gothic;src:url(fonts/special-gothic.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Stamp;src:url(fonts/special-gothic-condensed.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+--pad:light-dark(#2230a8,#1a2374);--bg:light-dark(#fff,#0c0f2b);--ink:light-dark(#14183f,#eceeff);--soft:light-dark(#5a5f85,#a5abd8);
+--line:light-dark(#dde0f2,#272d5e);--field:light-dark(#f0f2fc,#181d49);--blue:light-dark(#2230a8,#aab4ff);--red:light-dark(#cf2027,#ff7f79);--onblue:light-dark(#fff,#0c0f2b);
+--worn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70'%3E%3Cpath fill-rule='evenodd' d='M0 0h120v70H0zM69.6 31.9a0.6 0.6 0 1 0 .1 0zM113.4 33.2a0.5 0.4 0 1 0 .1 0zM7.3 49.1a0.8 0.7 0 1 0 .1 0zM119.2 57.5a0.4 0.3 0 1 0 .1 0zM46.3 46.8a0.4 0.2 0 1 0 .1 0zM55.4 11.8a1.1 0.7 0 1 0 .1 0zM7.1 53.8a0.4 0.3 0 1 0 .1 0zM29.7 27.4a0.6 0.6 0 1 0 .1 0zM9.7 31.4a1.1 0.9 0 1 0 .1 0zM106.0 57.3a0.4 0.4 0 1 0 .1 0zM33.4 29.1a1.1 0.8 0 1 0 .1 0zM106.1 67.0a0.5 0.3 0 1 0 .1 0zM21.1 16.2a0.4 0.3 0 1 0 .1 0zM58.2 41.2a0.4 0.3 0 1 0 .1 0zM0.5 29.3a0.8 0.6 0 1 0 .1 0zM68.0 66.7a0.8 0.7 0 1 0 .1 0zM61.9 43.2a0.4 0.3 0 1 0 .1 0zM6.5 63.0a0.5 0.5 0 1 0 .1 0zM104.9 55.9a0.4 0.3 0 1 0 .1 0zM47.9 7.2a1.1 0.9 0 1 0 .1 0zM7.5 4.7a0.8 0.5 0 1 0 .1 0zM19.5 23.8a0.4 0.2 0 1 0 .1 0zM0.0 10.6a1.1 0.7 0 1 0 .1 0zM43.6 1.8a0.4 0.4 0 1 0 .1 0zM73.7 10.4a0.5 0.4 0 1 0 .1 0zM41.7 25.5a1.1 0.7 0 1 0 .1 0zM101.9 69.5a0.4 0.3 0 1 0 .1 0zM58.1 6.0a1.1 0.7 0 1 0 .1 0zM41.1 18.5a1.1 1.0 0 1 0 .1 0zM19.4 1.6a0.8 0.8 0 1 0 .1 0zM63.4 10.3a0.4 0.3 0 1 0 .1 0zM3.2 37.0a0.5 0.5 0 1 0 .1 0zM103.6 48.7a0.4 0.3 0 1 0 .1 0zM44.0 11.7a1.1 1.0 0 1 0 .1 0zM63.9 54.5a0.5 0.4 0 1 0 .1 0zM26.8 56.8a0.6 0.6 0 1 0 .1 0zM102.3 56.4a0.8 0.7 0 1 0 .1 0zM88.8 15.9a0.5 0.4 0 1 0 .1 0zM42.7 2.0a1.1 0.7 0 1 0 .1 0zM33.5 18.1a0.4 0.4 0 1 0 .1 0zM114.8 31.3a1.1 1.1 0 1 0 .1 0zM118.6 66.9a0.6 0.4 0 1 0 .1 0zM26.5 15.9a1.1 0.7 0 1 0 .1 0zM24.5 43.7a0.5 0.5 0 1 0 .1 0zM100.9 33.6a0.4 0.3 0 1 0 .1 0zM96.0 5.9a1.1 1.0 0 1 0 .1 0zM109.2 54.8a1.1 1.0 0 1 0 .1 0zM57.4 12.5a0.5 0.5 0 1 0 .1 0zM39.9 56.1a0.6 0.6 0 1 0 .1 0zM47.5 28.1a0.4 0.4 0 1 0 .1 0zM87.0 11.9a1.1 0.7 0 1 0 .1 0zM18.1 63.3a0.4 0.4 0 1 0 .1 0zM17.5 57.9a1.1 1.1 0 1 0 .1 0zM78.9 24.5a0.4 0.3 0 1 0 .1 0zM15.7 1.0a1.1 1.1 0 1 0 .1 0zM78.0 36.9a0.5 0.5 0 1 0 .1 0zM52.1 61.0a0.8 0.7 0 1 0 .1 0zM25.3 17.6a1.1 0.8 0 1 0 .1 0zM28.9 41.1a0.8 0.6 0 1 0 .1 0zM50.3 9.2a0.6 0.6 0 1 0 .1 0zM42.5 32.1a0.8 0.7 0 1 0 .1 0zM108.5 29.4a1.1 1.1 0 1 0 .1 0zM60.2 37.2a0.8 0.6 0 1 0 .1 0zM2.2 30.8a0.6 0.4 0 1 0 .1 0zM0.5 55.9a0.6 0.4 0 1 0 .1 0zM56.8 50.8a0.5 0.4 0 1 0 .1 0zM39.1 36.3a0.5 0.4 0 1 0 .1 0zM94.1 7.4a0.5 0.4 0 1 0 .1 0zM29.8 19.4a0.4 0.4 0 1 0 .1 0zM60.9 39.3a1.1 1.0 0 1 0 .1 0zM109.5 31.0a0.6 0.5 0 1 0 .1 0zM60.7 35.9a1.1 1.0 0 1 0 .1 0zM54.3 37.3a0.8 0.6 0 1 0 .1 0zM113.0 48.9a0.6 0.6 0 1 0 .1 0zM113.1 18.2a0.8 0.7 0 1 0 .1 0zM113.2 58.8a0.6 0.4 0 1 0 .1 0zM14.6 30.9a1.1 0.7 0 1 0 .1 0zM28.9 5.1a0.4 0.3 0 1 0 .1 0zM94.1 62.8a0.4 0.3 0 1 0 .1 0zM85.9 46.2a1.1 0.7 0 1 0 .1 0zM105.9 67.7a0.8 0.6 0 1 0 .1 0zM114.3 27.9a0.5 0.4 0 1 0 .1 0zM118.8 58.3a0.6 0.4 0 1 0 .1 0zM51.8 36.1a0.5 0.4 0 1 0 .1 0zM23.5 22.3a0.8 0.7 0 1 0 .1 0zM2.3 38.8a0.8 0.6 0 1 0 .1 0zM2.2 23.2a0.4 0.3 0 1 0 .1 0zM61.5 4.5a0.4 0.4 0 1 0 .1 0zM94.6 68.0a1.1 0.7 0 1 0 .1 0zM31.9 2.8a1.1 1.0 0 1 0 .1 0zM32.5 9.1a0.6 0.5 0 1 0 .1 0zM109.4 57.3a0.6 0.4 0 1 0 .1 0zM17.9 64.3a0.6 0.5 0 1 0 .1 0zM84.1 6.3a1.1 0.7 0 1 0 .1 0zM82.6 29.8a0.8 0.5 0 1 0 .1 0z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Gothic,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:9px;background:var(--field);padding:0 16px;font-weight:600;cursor:pointer}
+button.main{background:var(--blue);color:var(--onblue)}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:0 12px}
+textarea{padding:11px 12px;resize:vertical;display:block;line-height:1.35}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:760px;margin:auto;padding-inline:max(16px,3vw)}
+.date{font-family:Stamp,Gothic,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--pad);color:#fff;overflow:hidden}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:22px 10px}
+h1{font:400 clamp(52px,16vw,84px)/.9 Stamp,Gothic,sans-serif;letter-spacing:-.005em}
+#today{flex:none;border:4px solid #fff;border-radius:12px;padding:8px 12px 6px;transform:rotate(7deg);text-align:center;font-size:clamp(22px,6.6vw,34px);line-height:1;opacity:.94}
+#today small{display:block;font-size:.62em;margin-bottom:5px}
+#find{position:sticky;top:0;z-index:5;background:var(--pad);padding-block:10px 14px}
+#find form{display:grid;grid-template-columns:1fr auto;gap:8px}
+#find input{border:0;min-height:52px;font-size:17px;background:light-dark(#fff,#0c0f2b)}
+#find button{min-height:52px;padding:0 22px;background:#fff;color:#1a2374}
+
+/* clip, or the stamp landing makes the page wider than the phone for a moment */
+main{padding-block:14px 120px;overflow-x:clip}
+#tip{background:var(--field);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+h2{font-size:17px;font-weight:700;padding-block:14px 2px}
+#none{padding-block:6px 14px}
+#none h2{font:400 34px/1 Stamp,Gothic,sans-serif;padding:12px 0 6px}
+#none p{color:var(--soft);max-width:46ch}
+.job{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-block:4px}
+.open{flex:1;display:block;background:none;text-align:left;padding:10px 0;border-radius:4px;font-weight:400}
+.open>*{display:block}
+.name{font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.open strong{font:400 33px/1.05 Stamp,Gothic,sans-serif;margin-block:3px 4px}
+.meta{font-size:14px;color:var(--soft);line-height:1.35}
+.due .open strong,.due .meta b{color:var(--red)}
+.meta b{font-weight:600;color:var(--ink)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.due .bar i{background:var(--red)}
+.stamp{flex:none;width:112px;min-height:66px;padding:4px;border:2.5px dashed var(--blue);border-radius:11px;background:none;color:var(--blue);line-height:1.15}
+.stamp.on,.mini{border-style:solid;
+ -webkit-mask-image:var(--worn);mask-image:var(--worn)}
+.stamp.on{transform:rotate(-5deg);border-width:3.5px}
+.stamp.on .date{display:block;color:var(--red);font-size:23px;font-weight:400;line-height:1;margin-top:3px}
+.hit{animation:thud .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes thud{0%{transform:rotate(-15deg) scale(1.9);opacity:0}65%{transform:rotate(-5deg) scale(.95);opacity:1}100%{transform:rotate(-5deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:22px;font-weight:500}
+#ideas{margin-top:26px}#ideas h2{padding-bottom:8px}
+footer{margin-top:34px;font-size:14px;color:var(--soft)}
+footer div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}footer button{color:var(--ink)}
+
+dialog{border:0;padding:20px max(20px,3vw) 22px;width:min(560px,100vw);max-width:100vw;max-height:92dvh;overflow-y:auto;background:var(--bg);color:var(--ink);border-radius:18px;overscroll-behavior:contain}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
+dialog::backdrop{background:#0c0f2bb8}
+dialog h2{font:400 32px/1 Stamp,Gothic,sans-serif;padding:0 0 10px}
+dialog h3{font-size:16px;font-weight:700;margin-block:22px 8px}
+dialog p{font-size:14px;color:var(--soft);margin-top:6px}
+#s-name{font:400 30px/1.1 Stamp,Gothic,sans-serif;border-width:0 0 2px;border-radius:0;padding:0 0 4px;min-height:46px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.gap{display:grid;grid-template-columns:auto 84px minmax(0,1fr);gap:8px;align-items:center}
+.end{display:flex;gap:8px;margin-top:24px}.end .main{flex:1}
+#s-log li{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);min-height:58px;font-size:14px;color:var(--soft)}
+#s-log span:last-of-type{flex:1}
+#s-log button{background:none;color:var(--soft);padding:0 4px}
+.mini{flex:none;border:2.5px solid var(--blue);border-radius:8px;padding:6px 9px 4px;color:var(--red);font-size:19px;line-height:1;transform:rotate(-2deg)}
+#s-log li:nth-child(even) .mini{transform:rotate(1.5deg)}
+.fresh .more{display:none}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:56px;z-index:9}
+#toast span{flex:1}#toast button{background:none;text-decoration:underline;padding:0 12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>When did<br>I last…</h1><div id="today" class="date" aria-hidden="true"></div></div></header>
+<div id="find"><form class="wrap" id="qform"><input id="q" aria-label="When did I last…" placeholder="descale the coffee machine" autocomplete="off" autocapitalize="off" enterkeyhint="done"><button type="button" id="add">Add</button></form></div>
+
+<main class="wrap">
+  <div id="tip" hidden>Before you add much, put this on your Home Screen: tap Share, then <b>Add to Home Screen</b>. It keeps its own list there, and Safari can wipe a website’s saved data if you don’t visit for a week.</div>
+  <div id="none" hidden><h2>Nothing to remember yet</h2><p>Type a job above, or tap one below. Say roughly when you last did it, and next time it’s one tap.</p></div>
+  <div id="list"></div>
+  <section id="ideas"><h2>Common ones</h2><div class="chips" id="idealist"></div></section>
+  <footer><p id="safe"></p><div><button id="copy">Copy a backup</button><button id="paste">Restore a backup</button></div></footer>
+</main>
+
+<dialog id="sheet"><form method="dialog" id="sform" novalidate>
+  <input id="s-name" aria-label="Job" autocomplete="off" maxlength="60">
+  <h3>When did you last do it?</h3>
+  <div class="chips" id="rough"></div>
+  <div class="two"><input type="date" id="s-date" aria-label="Exact date"><button type="button" id="s-add">Add date</button></div>
+  <div class="more">
+    <h3><label for="s-n">How often does it need doing?</label></h3>
+    <div class="gap"><span>Every</span><input id="s-n" type="number" inputmode="numeric" min="1" max="999"><select id="s-unit" aria-label="Days, weeks, months or years"><option value="day">days</option><option value="week">weeks</option><option value="month" selected>months</option><option value="year">years</option></select></div>
+    <p id="s-hint"></p>
+    <h3><label for="s-note">Notes</label></h3>
+    <textarea id="s-note" rows="2" maxlength="200" placeholder="Bulb type, part number, which tablet"></textarea>
+    <div id="s-hist"><h3>Every time you’ve done it</h3><ol id="s-log"></ol></div>
+  </div>
+  <div class="end"><button type="button" id="s-del">Delete job</button><button class="main" id="s-ok">Close</button></div>
+</form></dialog>
+<dialog id="restore"><form method="dialog"><h2>Restore a backup</h2><p>Paste it here. It’s added to what’s already saved, so nothing gets lost.</p>
+  <textarea id="r-text" rows="7" aria-label="Backup text" style="margin-top:12px"></textarea><p id="r-hint" role="status"></p>
+  <div class="end"><button type="button" id="r-x">Cancel</button><button type="button" id="r-ok" class="main">Restore</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+
+<script id="logic">
+// Dates are kept as "2026-12-24", so clock changes and time zones can't shift them. "~" in front means roughly
+const iso=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const bare=s=>s.replace("~",""),parts=s=>bare(s).split("-").map(Number);
+const utc=s=>{const[y,m,d]=parts(s);return Date.UTC(y,m-1,d)},fromUtc=t=>new Date(t).toISOString().slice(0,10);
+const days=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
+const valid=s=>/^~?\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(utc(s))&&fromUtc(utc(s))==bare(s);
+// moves a date on. A month after 31 January is 28 February, not 3 March
+function move(s,n,unit){
+  const[y,m,d]=parts(s);
+  if(unit=="day"||unit=="week")return fromUtc(Date.UTC(y,m-1,d+n*(unit=="week"?7:1)));
+  const mon=m-1+n*(unit=="year"?12:1),last=new Date(Date.UTC(y,mon+1,0)).getUTCDate();
+  return fromUtc(Date.UTC(y,mon,Math.min(d,last)))}
+const many=(n,w)=>n+" "+w+(n==1?"":"s");
+// a number of days in words: 5 weeks, 14 months, 2½ years
+function span(d){
+  if(d<14)return many(d,"day");if(d<61)return many(Math.round(d/7),"week");
+  const m=Math.round(d/30.44);if(m==12)return"1 year";if(m<24)return many(m,"month");
+  const y=Math.floor(m/6)/2;return Math.floor(y)+(y%1?"½":"")+" years"}
+const ago=(s,today)=>{const d=days(s,today);return d<1?"Today":d==1?"Yesterday":(s[0]=="~"?"About ":"")+span(d).replace(/^1 /,s[0]=="~"?"a ":"A ")+" ago"};
+const every=t=>"every "+t.replace(/^1 /,"");
+const newest=log=>[...new Map([...log].sort().reverse().map(x=>[bare(x),x])).values()].sort((a,b)=>bare(a)<bare(b)?1:-1);
+// how far through the wait a job is (1 = due), and how to say it
+function status(j,today){
+  const log=newest(j.log),last=log[0];if(!last)return{part:0,due:false,text:""};
+  const gone=days(last,today);
+  if(j.every){
+    const next=move(last,...j.every),left=days(today,next);
+    return{part:gone/Math.max(1,days(last,next)),due:left<=0,text:left>1?"Due in "+span(left):left<-1?"Due "+span(-left)+" ago":["Due yesterday","Due today","Due tomorrow"][left+1],gap:every(many(...j.every))}}
+  // nothing set, so go by the usual gap once there are three dates to judge it from
+  const gaps=log.slice(0,-1).map((d,i)=>days(log[i+1],d)).sort((a,b)=>a-b);
+  if(gaps.length<2)return{part:0,due:false,text:""};
+  const usual=(gaps[(gaps.length-1)>>1]+gaps[gaps.length>>1])/2,part=gone/usual;
+  return{part,due:part>=1.2,text:part>=1.2?"Longer than usual":"",gap:"normally "+every(span(Math.round(usual))),usual:true}}
+// "When did I last worm the dog?" and "worm the dog" are the same job
+const tidy=s=>{s=s.trim().replace(/^when did i last\s*(\.\.\.|…)?\s*/i,"").replace(/[?\s]+$/,"").replace(/[|\s]+/g," ").slice(0,60).trim();return s&&s[0].toUpperCase()+s.slice(1)};
+const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const SMALL=new Set("the a an my our i did to of".split(" "));
+// "descaled coffee" finds "Descale the coffee machine"
+function matches(text,q){
+  const n=plain(text).split(" ");
+  return plain(tidy(q)).split(" ").filter(w=>w&&!SMALL.has(w)).every(w=>n.some(x=>{const s=x.replace(/e$/,"");return x.startsWith(w)||s.length>3&&w.startsWith(s)}))}
+// backups are plain text you can read: Name | every 8 weeks | 2026-11-19, 2026-09-24 | notes
+const toText=l=>l.map(j=>[j.name,j.every?every(many(...j.every)):"",newest(j.log).join(", "),(j.note||"").replace(/[|\s]+/g," ").trim()].join(" | ").trimEnd()).join("\n");
+function fromText(t){
+  const out=[];
+  for(const line of t.split("\n")){
+    if(!line.includes("|"))continue;const[a,b="",c="",d=""]=line.split("|").map(x=>x.trim()),name=tidy(a);if(!name)continue;
+    const m=b.match(/^every (\d{1,3} )?(day|week|month|year)s?$/i);
+    out.push({name,every:m&&+(m[1]||1)?[+(m[1]||1),m[2].toLowerCase()]:null,log:newest((c.match(/~?\d{4}-\d\d-\d\d/g)||[]).filter(valid)),note:d.slice(0,200)})}
+  return out}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const KEY="when-did-i-last",OK="Saved on this device only. A backup is plain text you can keep in your notes or send to another phone.";
+let S={jobs:{}};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(S));$("safe").textContent=OK}catch{$("safe").textContent="Your browser is blocking storage, so this list will be lost when you close the page."}}
+const show=(s,o)=>new Date(utc(s)).toLocaleDateString("en-GB",{timeZone:"UTC",...o}),stampDate=s=>show(s,{day:"numeric",month:"short",year:"numeric"}).replace("Sept","Sep");
+const mini=d=>d[0]!="~"?stampDate(d):"About "+(days(d,iso())<21?stampDate(d):show(d,{month:"short",year:"numeric"}).replace("Sept","Sep"));
+const IDEAS=[["Worm the dog"],["Change a headlamp bulb"],["Test the smoke alarms",[1,"month"]],["Service the boiler",[1,"year"]],["Descale the coffee machine"],["Descale the kettle"],["Change the UVB bulb"],["Clean out the chickens"],["Do the cat’s flea treatment"],["Change the bed"],["Change my toothbrush",[3,"month"]],["Check the tyre pressures",[1,"month"]],["Get the car MOT’d",[1,"year"]],["Bleed the radiators",[1,"year"]],["Clear the gutters",[1,"year"]],["Clean the oven"],["Defrost the freezer"],["Clean the washing machine filter"],["Fill up the dishwasher salt"],["Back up my photos"]];
+
+/* the list. The order holds still while you're stamping, and is sorted afresh when you come back */
+let order=[],hit="";
+function draw(sort=true){
+  const t=iso(),q=$("q").value,all=Object.entries(S.jobs).map(([id,j])=>({id,...j,log:newest(j.log),s:status(j,t)}));
+  if(sort){
+    const rank=j=>!j.log.length?0:j.s.due?1:2;
+    order=all.sort((a,b)=>rank(a)-rank(b)||b.s.part-a.s.part||(a.log[0]&&b.log[0]?days(b.log[0],a.log[0]):b.at-a.at)).map(j=>[j.id,rank(j)])}
+  const by=Object.fromEntries(all.map(j=>[j.id,j])),seen=order.filter(([id])=>by[id]&&matches(by[id].name+" "+(by[id].note||""),q));
+  let hint=true;const groups=["When was it?","Due now","Everything else"].map((h,i)=>[h,seen.filter(o=>o[1]==i).map(o=>by[o[0]])]).filter(g=>g[1].length);
+  $("list").innerHTML=groups.map(([h,l])=>(groups.length>1||h=="Due now"?`<h2>${h}</h2>`:"")+"<ul>"+l.map(j=>{
+    const last=j.log[0],now=last==t,s=j.s;
+    return`<li class="job ${s.due?"due":""}"><button class="open" id="o-${esc(j.id)}" data-open="${esc(j.id)}"><span class="name">${esc(j.name)}</span><strong>${last?ago(last,t):"No date yet"}</strong><span class="meta">${
+      last?[now||last[0]=="~"?"":show(last,{weekday:"short",day:"numeric",month:"short",...(days(last,t)>300?{year:"numeric"}:{})}),s.text&&`<b>${s.text}</b>`,s.gap].filter(Boolean).join(" · ")+(s.gap||!hint?"":(hint=false,(now||last[0]=="~"?"":" · ")+"Tap to set how often")):"Tap to say roughly when"}</span>${j.note?`<span class="meta">${esc(j.note)}</span>`:""}${s.gap?`<span class="bar"><i style="width:${Math.min(100,Math.round(s.part*100))}%"></i></span>`:""}</button>`
+      +`<button class="stamp ${now?"on":""} ${hit==j.id?"hit":""}" id="k-${esc(j.id)}" data-done="${esc(j.id)}" aria-label="${now?"Done today":"Mark as done today"}: ${esc(j.name)}">${now?`Done<span class="date">${stampDate(t)}</span>`:"Done today"}</button></li>`}).join("")+"</ul>").join("")
+    ||(all.length?`<h2>Not one you’ve added</h2><p class="meta">Tap Add to start keeping track of it.</p>`:"");
+  hit="";
+  $("none").hidden=!!all.length||!!q.trim();
+  const have=new Set(all.map(j=>plain(j.name)));
+  const l=IDEAS.map((x,i)=>[x[0],i]).filter(([n])=>!have.has(plain(n))&&matches(n,q));
+  $("ideas").hidden=!l.length;$("idealist").innerHTML=l.map(([n,i])=>`<button data-idea="${i}">${esc(n)}</button>`).join("");
+  $("copy").hidden=!all.length;
+}
+const save=sort=>{keep();draw(sort)};
+let tt,act;
+function toast(msg,f,label="Undo"){(document.querySelector("dialog[open]")||document.body).append($("toast"));act=f;$("toast").firstElementChild.textContent=msg;$("undo").textContent=label;$("undo").hidden=!f;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,f?8000:3500)}
+$("undo").onclick=()=>{$("toast").hidden=true;act&&act()};
+// changes one job and hands back a way to undo it
+function put(id,b){const was=S.jobs[id];if(b)S.jobs[id]=b;else delete S.jobs[id];return()=>{if(was)S.jobs[id]=was;else delete S.jobs[id];save()}}
+const setLog=(id,l)=>{const was=S.jobs[id].log;S.jobs[id]={...S.jobs[id],log:l};return()=>{if(S.jobs[id])S.jobs[id]={...S.jobs[id],log:was};save()}};
+const log=(id,d)=>setLog(id,newest([...S.jobs[id].log.filter(x=>bare(x)!=bare(d)),d]));
+const find=name=>Object.keys(S.jobs).find(id=>plain(S.jobs[id].name)==plain(name));
+
+$("list").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.open)return openSheet(b.dataset.open);
+  const id=b.dataset.done,t=iso(),j=S.jobs[id];
+  if(j.log.includes(t))return toast("Already down for today",()=>{setLog(id,j.log.filter(x=>x!=t));save(false)},"Take it off");
+  const back=log(id,t);hit=id;save(false);$("k-"+id).focus({preventScroll:true});toast(j.name+": done today",back)};
+function add(name,gap){
+  name=tidy(name);if(!name)return $("q").focus();
+  let id=find(name);
+  if(id)toast("You’ve already got that one");
+  else{id="j"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);put(id,{name,every:gap||null,log:[],note:"",at:Date.now()})}
+  $("q").value="";save();openSheet(id)}
+$("add").onclick=()=>add($("q").value);
+$("q").oninput=()=>draw();
+// Enter looks something up if there's a match, and only adds it if there isn't
+$("qform").onsubmit=e=>{e.preventDefault();if($("list").querySelector(".job"))$("q").blur();else add($("q").value)};
+$("idealist").onclick=e=>{const b=e.target.closest("[data-idea]");if(b)add(...IDEAS[b.dataset.idea])};
+
+/* one job */
+let cur="",fresh=false;
+const ROUGH=[["Today",0,"day"],["Yesterday",1,"day"],["Last week",1,"week"],["A month ago",1,"month"],["3 months ago",3,"month"],["6 months ago",6,"month"],["A year ago",1,"year"]];
+$("rough").innerHTML=ROUGH.map((r,i)=>`<button type="button" data-r="${i}">${r[0]}</button>`).join("");
+function openSheet(id){
+  const j=S.jobs[id];cur=id;fresh=!j.log.length;$("sheet").classList.toggle("fresh",fresh);
+  $("s-name").value=j.name;$("s-n").value=j.every?j.every[0]:"";$("s-unit").value=j.every?j.every[1]:"month";$("s-note").value=j.note||"";
+  $("s-date").max=iso();$("s-date").value="";$("s-ok").textContent=fresh?"Don’t know":"Close";
+  history();$("sheet").showModal();$("sheet").scrollTop=0;document.activeElement.blur()}
+function history(){
+  const j=S.jobs[cur],l=newest(j.log),s=status(j,iso());
+  $("s-hint").textContent=j.every?"":s.usual?"Left blank, so it goes by your usual gap: "+s.gap.replace("normally ","")+".":"Leave it blank and it works out your usual gap once you’ve done it three times.";
+  $("s-hist").hidden=!l.length;
+  $("s-log").innerHTML=l.map((d,i)=>`<li><span class="mini date">${mini(d)}</span><span>${l[i+1]?span(days(l[i+1],d))+" after the one before":""}</span><button type="button" data-cut="${esc(d)}" aria-label="Remove ${mini(d)}">Remove</button></li>`).join("")}
+function addDate(d){
+  const back=log(cur,d);keep();const name=S.jobs[cur].name;
+  if(fresh)$("sheet").close();else history();
+  toast(name+": "+ago(d,iso()).toLowerCase(),()=>{back();if($("sheet").open)history()})}
+$("rough").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const[,n,u]=ROUGH[b.dataset.r];addDate((u=="day"?"":"~")+move(iso(),-n,u))};
+$("s-add").onclick=()=>{const d=$("s-date").value;if(!valid(d)||d>iso()){$("s-date").focus();return toast(d>iso()?"That’s in the future":"Pick a date first")}$("s-date").value="";addDate(d)};
+$("s-log").onclick=e=>{const b=e.target.closest("[data-cut]");if(!b)return;const back=setLog(cur,S.jobs[cur].log.filter(x=>x!=b.dataset.cut));keep();history();toast("Date removed",()=>{back();if($("sheet").open)history()})};
+$("sform").oninput=e=>{
+  if(e.target==$("s-date"))return;const j=S.jobs[cur],n=Math.floor(+$("s-n").value);
+  put(cur,{...j,name:tidy($("s-name").value)||j.name,every:n>0?[Math.min(n,999),$("s-unit").value]:null,note:$("s-note").value.slice(0,200)});keep();history()};
+$("sform").onkeydown=e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT"){e.preventDefault();e.target.blur()}};
+$("s-del").onclick=()=>{const n=S.jobs[cur].name,back=put(cur,null);keep();$("sheet").close();toast(n+" deleted",back)};
+$("sheet").onclose=()=>{document.body.append($("toast"));save()};
+for(const d of["sheet","restore"])$(d).onclick=e=>{if(e.target==$(d))$(d).close()};
+
+/* backup */
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(toText(Object.values(S.jobs)));toast("Copied. Paste it somewhere safe")}catch{toast("Your browser blocked copying")}};
+$("paste").onclick=()=>{$("r-text").value="";$("r-hint").textContent="";$("restore").showModal()};
+$("r-x").onclick=()=>$("restore").close();
+$("r-ok").onclick=()=>{
+  const l=fromText($("r-text").value),was=S.jobs;if(!l.length){$("r-hint").textContent="That doesn’t look like a backup from here. Each line should start with a job, then a | symbol.";return}
+  S.jobs={...was};let at=Date.now();
+  for(const x of l){const id=find(x.name)||"j"+(at++).toString(36),j=S.jobs[id];S.jobs[id]=j?{...j,every:j.every||x.every,note:j.note||x.note,log:newest([...j.log,...x.log])}:{...x,at}}
+  $("restore").close();save();toast(many(l.length,"job")+" restored",()=>{S.jobs=was;save()})};
+
+function day(){const d=new Date();$("today").innerHTML="<small>Done</small>"+stampDate(iso(d)).replace(/ (\d{4})/,"<br>$1")}
+addEventListener("visibilitychange",()=>{if(!document.hidden&&!document.querySelector("dialog[open]")){day();draw()}});
+$("tip").hidden=!("standalone" in navigator)||navigator.standalone||!/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+day();keep();draw();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+navigator.storage?.persist?.();
+}
+</script>
+</body>
+</html>
