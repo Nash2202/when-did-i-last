@@ -6,6 +6,7 @@ Keeps track of when you last did something, such as worm the dog, change a headl
 - Tap a job to set how often it needs doing, add notes (bulb type, part number), or see every time you've done it.
 - No set gap? After three goes it works out how often you normally do it, and says when it's been longer than usual.
 - Installs to the home screen and works with no signal.
+- Updates itself: it looks for a new version whenever it's opened and switches to it. If you're already in the middle of something, it asks first. The version date is at the bottom of the page.
 
 ## Good to know
 
@@ -30,7 +31,7 @@ To host it on GitHub Pages: **Settings > Pages > Deploy from a branch > main, / 
 | File | What it does |
 | --- | --- |
 | `index.html` | The whole app. The date sums are in the script marked `logic`, and the suggested jobs are in `IDEAS` |
-| `sw.js` | Offline support |
+| `sw.js` | Offline support and updates |
 | `test/` | Checks the date sums, name matching and backups |
 
 The Special Gothic fonts are used under the SIL Open Font License (`fonts/OFL.txt`).
